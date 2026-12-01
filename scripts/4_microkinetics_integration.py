@@ -73,7 +73,7 @@ def main():
                     e_index=e_index,
                     calculate_DRC=calculate_DRC,
                 )
-                yield_CH3OH = float(results["conversion_CO2"] * 100) # [%]
+                yield_CH3OH = float(results["yield_CH3OH"] * 100) # [%]
                 DRC_dict = results["DRC_dict"]
                 # Compose name.
                 name = f"{surface}_T={temperature_C:.0f}C_P={pressure_MPa:.0f}MPa"
@@ -258,9 +258,10 @@ def kinetics_integration(
     massfracs_in = get_Y_dict(gas_array[0])
     massfracs_out = get_Y_dict(gas_array[-1])
     conversion_CO2 = (massfracs_in["CO2"] - massfracs_out["CO2"]) / massfracs_in["CO2"]
+    yield_CH3OH = massfracs_out["CH3OH"] / massfracs_in["CO2"] * 44.009 / 32.042
     productiv_CH3OH = massfracs_out["CH3OH"] * mass_flow_rate / cat_mass
     productiv_CH3OH /= units.milligram / units.gram / units.hour
-    print(f"Conversion of CO2     = {conversion_CO2 * 100:+12.6f} [%]")
+    print(f"Yield of CH3OH        = {yield_CH3OH * 100:+12.6f} [%]")
     print(f"Productivity of CH3OH = {productiv_CH3OH:+12.6f} [mg/g_cat/hour]")
     
     # Get the coverages.
@@ -342,7 +343,7 @@ def kinetics_integration(
     # Return results.
     return {
         "conversion_CO2": conversion_CO2,
-        "productiv_CH3OH": productiv_CH3OH,
+        "yield_CH3OH": yield_CH3OH,
         "coverages": coverages,
         "DRC_dict": DRC_dict if calculate_DRC is True else None,
     }

@@ -18,7 +18,7 @@ from ase_ml_models.databases import get_atoms_list_from_db
 def main():
 
     # Parameters.
-    model_key = "Linear" # DFT | Linear | Graph
+    model_key = "Graph" # DFT | Linear | Graph
     group = True
     plot_errors = False
     plot_DRC_bars = True
