@@ -26,9 +26,10 @@ The workflow covers:
 | `2_prepare_mechanism.py` | Prepare the reaction mechanism and thermochemical parameters used for microkinetic simulations. |
 | `3_crossvalidation.py` | Train and validate linear and graph-based models, including stratified and group-based cross-validation. |
 | `4_microkinetics_integration.py` | Incorporate DFT or model-predicted energies into microkinetic simulations and calculate catalytic performance. |
-| `5_plot_activity_comparison.py` | Compare model-predicted and DFT-based methanol yields. |
-| `6_plot_errors_and_drcs.py` | Analyze prediction errors and degrees of rate control. |
-| `7_plot_reaction_paths.py` | Visualize the contributions of different reaction pathways. |
+| `5_plot_activity_comparison.py` | Compare model-predicted and DFT-based methanol yields obtained with microkinetic simulations. |
+| `6_plot_errors_and_drcs.py` | Analyze prediction errors and degrees of rate control obtained with microkinetic simulations. |
+| `7_plot_reaction_paths.py` | Visualize the contributions of different reaction pathways obtained with microkinetic simulations. |
+| `8_prediction_new_dopant.py` | Predict reaction intermediate and transition-state energies for a new dopant using the WWL-GPR models and evaluate its catalytic performance through microkinetic simulations. |
 
 The `databases/` directory contains ASE databases, including reference DFT data and model-generated results. The `yaml/` directory contains surface definitions, species and reaction information, thermochemical parameters, and plotting settings.
 
@@ -65,6 +66,7 @@ python 4_microkinetics_integration.py
 python 5_plot_activity_comparison.py
 python 6_plot_errors_and_drcs.py
 python 7_plot_reaction_paths.py
+python 8_prediction_new_dopant.py
 ```
 
 ## Citation
